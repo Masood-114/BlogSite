@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 20 20% 10%;
+
+    --card: 40 25% 97%;
+    --card-foreground: 20 20% 10%;
+
+    --popover: 40 20% 98%;
+    --popover-foreground: 20 20% 10%;
+
+    --primary: 165 60% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 15% 93%;
+    --secondary-foreground: 20 20% 15%;
+
+    --muted: 40 10% 94%;
+    --muted-foreground: 20 10% 50%;
+
+    --accent: 25 90% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 165 60% 30%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 40 20% 96%;
+    --sidebar-foreground: 20 15% 30%;
+    --sidebar-primary: 165 60% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 15% 92%;
+    --sidebar-accent-foreground: 20 15% 15%;
+    --sidebar-border: 40 15% 88%;
+    --sidebar-ring: 165 60% 30%;
+
+    --hero-gradient: linear-gradient(135deg, hsl(165 60% 30%), hsl(165 45% 45%));
+    --card-shadow: 0 1px 3px hsl(20 20% 10% / 0.04), 0 4px 12px hsl(20 20% 10% / 0.03);
+    --card-shadow-hover: 0 4px 12px hsl(20 20% 10% / 0.08), 0 8px 24px hsl(20 20% 10% / 0.05);
+  }
+
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 40 15% 92%;
+
+    --card: 220 15% 11%;
+    --card-foreground: 40 15% 92%;
+
+    --popover: 220 15% 11%;
+    --popover-foreground: 40 15% 92%;
+
+    --primary: 165 55% 45%;
+    --primary-foreground: 220 15% 5%;
+
+    --secondary: 220 12% 16%;
+    --secondary-foreground: 40 15% 90%;
+
+    --muted: 220 12% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 25 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 18%;
+    --input: 220 12% 18%;
+    --ring: 165 55% 45%;
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 40 12% 85%;
+    --sidebar-primary: 165 55% 45%;
+    --sidebar-primary-foreground: 220 15% 5%;
+    --sidebar-accent: 220 12% 14%;
+    --sidebar-accent-foreground: 40 12% 90%;
+    --sidebar-border: 220 12% 18%;
+    --sidebar-ring: 165 55% 45%;
+
+    --hero-gradient: linear-gradient(135deg, hsl(165 55% 35%), hsl(165 40% 50%));
+    --card-shadow: 0 1px 3px hsl(0 0% 0% / 0.2), 0 4px 12px hsl(0 0% 0% / 0.15);
+    --card-shadow-hover: 0 4px 12px hsl(0 0% 0% / 0.3), 0 8px 24px hsl(0 0% 0% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .prose-blog {
+    @apply leading-relaxed text-foreground/90;
+  }
+  .prose-blog h2 {
+    @apply font-display text-2xl font-semibold mt-8 mb-4;
+  }
+  .prose-blog h3 {
+    @apply font-display text-xl font-semibold mt-6 mb-3;
+  }
+  .prose-blog p {
+    @apply mb-4 text-base leading-7;
+  }
+  .prose-blog ul, .prose-blog ol {
+    @apply mb-4 pl-6;
+  }
+  .prose-blog li {
+    @apply mb-2;
+  }
+  .prose-blog blockquote {
+    @apply border-l-4 border-primary/30 pl-4 italic text-muted-foreground my-4;
+  }
+  .prose-blog code {
+    @apply font-mono bg-muted px-1.5 py-0.5 rounded text-sm;
+  }
+  .prose-blog pre {
+    @apply bg-muted p-4 rounded-lg overflow-x-auto mb-4;
+  }
+  .prose-blog pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-blog img {
+    @apply rounded-lg my-6;
+  }
+}
