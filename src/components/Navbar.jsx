@@ -2,8 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAppSelector, useAppDispatch } from "@/hooks/useAppDispatch";
 import { toggleTheme } from "@/store/uiSlice";
 import { logout } from "@/store/authSlice";
-import { Button } from "@/components/ui/button";
-import { Sun, Moon, PenSquare, LogOut, Menu, X } from "lucide-react";
+import { Sun, Moon, PenSquare, LogOut, Menu, X, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -20,87 +19,190 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { to: "/", label: "Home" },
-    { to: "/blog", label: "Blog" },
-    ...(isAuthenticated ? [{ to: "/dashboard", label: "Dashboard" }] : []),
+    { to: "/", label: "The Lookbook" },
+    { to: "/blog", label: "Editorial" },
+    ...(isAuthenticated ? [{ to: "/dashboard", label: "Studio" }] : []),
   ];
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="container flex h-16 items-center justify-between">
-        <Link to="/" className="font-display text-xl font-bold tracking-tight text-foreground">
-          Inkwell
+    <nav className="sticky top-0 z-50 bg-white/80 dark:bg-stone-950/80 backdrop-blur-xl border-b border-stone-100 dark:border-stone-800/50 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-6 flex h-20 items-center justify-between">
+        {/* Brand */}
+        <Link
+          to="/"
+          className="font-display text-2xl font-bold tracking-tight text-stone-900 dark:text-white flex items-center gap-2"
+        >
+          Inkwell <Sparkles className="w-4 h-4 text-rose-400" />
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden items-center gap-1 md:flex">
+        {/* Desktop Nav Links */}
+        <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm font-medium uppercase tracking-widest text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white transition-colors"
             >
               {link.label}
             </Link>
           ))}
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" size="icon" onClick={() => dispatch(toggleTheme())} aria-label="Toggle theme">
-            {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-          </Button>
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-4 md:flex">
+          <button
+            onClick={() => dispatch(toggleTheme())}
+            className="p-2 text-stone-400 hover:text-stone-900 dark:hover:text-white transition-colors rounded-full hover:bg-stone-100 dark:hover:bg-stone-800"
+            aria-label="Toggle theme"
+          >
+            {theme === "light" ? (
+              <Moon className="h-4 w-4" />
+            ) : (
+              <Sun className="h-4 w-4" />
+            )}
+          </button>
+
           {isAuthenticated ? (
-            <>
-              <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard/new")}>
-                <PenSquare className="mr-2 h-4 w-4" /> Write
-              </Button>
-              <Link to="/profile">
-                <img src={user?.avatar} alt={user?.name} className="h-8 w-8 rounded-full object-cover ring-2 ring-border" />
+            <div className="flex items-center gap-3 border-l border-stone-200 dark:border-stone-800 pl-4">
+              <button
+                onClick={() => navigate("/dashboard/new")}
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white transition-colors rounded-full hover:bg-stone-100 dark:hover:bg-stone-800"
+              >
+                <PenSquare className="h-4 w-4" /> Draft
+              </button>
+
+              <Link
+                to="/profile"
+                className="block hover:opacity-80 transition-opacity"
+              >
+                <img
+                  src={user?.avatar}
+                  alt={user?.name}
+                  className="h-9 w-9 rounded-full object-cover ring-2 ring-stone-100 dark:ring-stone-800"
+                />
               </Link>
-              <Button variant="ghost" size="icon" onClick={handleLogout} aria-label="Logout">
+
+              <button
+                onClick={handleLogout}
+                className="p-2 text-stone-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-colors rounded-full"
+                aria-label="Logout"
+              >
                 <LogOut className="h-4 w-4" />
-              </Button>
-            </>
+              </button>
+            </div>
           ) : (
-            <>
-              <Button variant="ghost" size="sm" onClick={() => navigate("/login")}>Sign in</Button>
-              <Button size="sm" onClick={() => navigate("/register")}>Get started</Button>
-            </>
+            <div className="flex items-center gap-3 border-l border-stone-200 dark:border-stone-800 pl-4">
+              <button
+                onClick={() => navigate("/login")}
+                className="text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white transition-colors px-4 py-2"
+              >
+                Sign In
+              </button>
+              <button
+                onClick={() => navigate("/register")}
+                className="px-6 py-2.5 bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 rounded-full text-sm font-medium hover:bg-stone-800 dark:hover:bg-white transition-all hover:shadow-md active:scale-95"
+              >
+                Join the Club
+              </button>
+            </div>
           )}
         </div>
 
-        {/* Mobile toggle */}
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+        {/* Mobile Toggle Button */}
+        <button
+          className="md:hidden p-2 text-stone-600 dark:text-stone-300"
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          {mobileOpen ? (
+            <X className="h-6 w-6" />
+          ) : (
+            <Menu className="h-6 w-6" />
+          )}
+        </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile Menu Dropdown */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-border md:hidden"
+            className="overflow-hidden border-t border-stone-100 dark:border-stone-800 md:hidden bg-white dark:bg-stone-950"
           >
-            <div className="container flex flex-col gap-2 py-4">
-              {navLinks.map((link) => (
-                <Link key={link.to} to={link.to} onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground">
-                  {link.label}
-                </Link>
-              ))}
-              <div className="flex items-center gap-2 pt-2 border-t border-border">
-                <Button variant="ghost" size="icon" onClick={() => dispatch(toggleTheme())}>
-                  {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-                </Button>
+            <div className="px-6 py-6 flex flex-col gap-6">
+              <div className="flex flex-col gap-4">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    onClick={() => setMobileOpen(false)}
+                    className="text-lg font-display text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-4 pt-6 border-t border-stone-100 dark:border-stone-800">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium text-stone-500 uppercase tracking-widest">
+                    Theme
+                  </span>
+                  <button
+                    onClick={() => dispatch(toggleTheme())}
+                    className="p-2 bg-stone-100 dark:bg-stone-800 rounded-full"
+                  >
+                    {theme === "light" ? (
+                      <Moon className="h-4 w-4" />
+                    ) : (
+                      <Sun className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
+
                 {isAuthenticated ? (
-                  <Button variant="ghost" size="sm" onClick={handleLogout}>Logout</Button>
-                ) : (
                   <>
-                    <Button variant="ghost" size="sm" onClick={() => { navigate("/login"); setMobileOpen(false); }}>Sign in</Button>
-                    <Button size="sm" onClick={() => { navigate("/register"); setMobileOpen(false); }}>Get started</Button>
+                    <button
+                      onClick={() => {
+                        navigate("/dashboard/new");
+                        setMobileOpen(false);
+                      }}
+                      className="flex items-center gap-2 text-stone-600 dark:text-stone-300 py-2"
+                    >
+                      <PenSquare className="h-4 w-4" /> Draft New Post
+                    </button>
+                    <button
+                      onClick={() => {
+                        handleLogout();
+                        setMobileOpen(false);
+                      }}
+                      className="flex items-center gap-2 text-rose-500 py-2"
+                    >
+                      <LogOut className="h-4 w-4" /> Sign Out
+                    </button>
                   </>
+                ) : (
+                  <div className="flex flex-col gap-3 mt-2">
+                    <button
+                      onClick={() => {
+                        navigate("/login");
+                        setMobileOpen(false);
+                      }}
+                      className="w-full py-3 border border-stone-200 dark:border-stone-700 rounded-full font-medium text-stone-700 dark:text-stone-300"
+                    >
+                      Sign In
+                    </button>
+                    <button
+                      onClick={() => {
+                        navigate("/register");
+                        setMobileOpen(false);
+                      }}
+                      className="w-full py-3 bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 rounded-full font-medium"
+                    >
+                      Join the Club
+                    </button>
+                  </div>
                 )}
               </div>
             </div>
